@@ -1,0 +1,597 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f5f2ed;
+    color: #1a1612;
+}
+
+.ms-nav {
+    background: #1a1612;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 28px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.ms-nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.ms-nav-icon {
+    width: 30px;
+    height: 30px;
+    background: #c9a84c;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #1a1612;
+    font-size: 15px;
+}
+
+.ms-nav-name {
+    font-family: 'Playfair Display', serif;
+    color: #f0e8d5;
+    font-size: 16px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.ms-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.ms-nav-link {
+    font-size: 12px;
+    color: rgba(240,232,213,0.5);
+    letter-spacing: 1px;
+    text-decoration: none;
+    padding: 5px 12px;
+    border-radius: 5px;
+    transition: color 0.2s, background 0.2s;
+}
+
+.ms-nav-link:hover,
+.ms-nav-link.active {
+    color: #c9a84c;
+    background: rgba(201,168,76,0.12);
+}
+
+.ms-nav-logout {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: rgba(240,232,213,0.4);
+    text-decoration: none;
+    letter-spacing: 1px;
+    transition: color 0.2s;
+}
+
+.ms-nav-logout:hover { color: #c9a84c; }
+
+.ms-wrapper {
+    display: flex;
+    min-height: calc(100vh - 58px);
+}
+
+.ms-sidebar {
+    width: 210px;
+    background: #221e18;
+    padding: 20px 0;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.ms-sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    font-size: 13px;
+    color: rgba(240,232,213,0.45);
+    text-decoration: none;
+    transition: color 0.2s, background 0.2s;
+    border-left: 2px solid transparent;
+}
+
+.ms-sidebar-item i { font-size: 16px; }
+
+.ms-sidebar-item:hover {
+    color: rgba(240,232,213,0.8);
+    background: rgba(255,255,255,0.04);
+}
+
+.ms-sidebar-item.active {
+    color: #c9a84c;
+    background: rgba(201,168,76,0.1);
+    border-left-color: #c9a84c;
+}
+
+.ms-sidebar-divider {
+    border: none;
+    border-top: 0.5px solid rgba(255,255,255,0.06);
+    margin: 12px 0;
+}
+
+.ms-main {
+    flex: 1;
+    padding: 28px 32px;
+    background: #f5f2ed;
+}
+
+.ms-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.ms-page-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #1a1612;
+}
+
+.ms-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.ms-stat {
+    background: #fff;
+    border-radius: 10px;
+    border: 0.5px solid rgba(0,0,0,0.07);
+    padding: 18px 20px;
+}
+
+.ms-stat-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #888;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+}
+
+.ms-stat-val {
+    font-size: 22px;
+    font-weight: 500;
+    color: #1a1612;
+}
+
+.ms-stat-val.gold { color: #c9a84c; }
+
+.ms-table-wrap {
+    background: #fff;
+    border-radius: 10px;
+    border: 0.5px solid rgba(0,0,0,0.07);
+    overflow: hidden;
+}
+
+.ms-table-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    border-bottom: 0.5px solid rgba(0,0,0,0.06);
+}
+
+.ms-table-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: #1a1612;
+}
+
+.ms-table { width: 100%; border-collapse: collapse; }
+
+.ms-table th {
+    text-align: left;
+    padding: 10px 20px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #888;
+    font-weight: 500;
+    border-bottom: 0.5px solid rgba(0,0,0,0.06);
+    background: #faf9f7;
+}
+
+.ms-table td {
+    padding: 12px 20px;
+    font-size: 13px;
+    color: #1a1612;
+    border-bottom: 0.5px solid rgba(0,0,0,0.04);
+}
+
+.ms-table tr:last-child td { border-bottom: none; }
+.ms-table tr:hover td { background: #faf9f7; }
+.ms-table td.gold { color: #c9a84c; font-weight: 500; }
+.ms-table td.mono { font-family: monospace; font-size: 12px; color: #666; }
+
+.ms-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.15s;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.ms-btn:active { transform: scale(0.98); }
+
+.ms-btn-gold { background: #c9a84c; color: #1a1612; }
+.ms-btn-gold:hover { opacity: 0.88; }
+
+.ms-btn-outline {
+    background: transparent;
+    border: 0.5px solid rgba(0,0,0,0.18);
+    color: #1a1612;
+}
+
+.ms-btn-outline:hover { background: rgba(0,0,0,0.04); }
+
+.ms-btn-danger {
+    background: transparent;
+    border: 0.5px solid rgba(220,50,50,0.25);
+    color: #c0392b;
+}
+
+.ms-btn-danger:hover { background: rgba(220,50,50,0.06); }
+
+.ms-form-group { margin-bottom: 18px; }
+
+.ms-form-label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #888;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+}
+
+.ms-form-control {
+    width: 100%;
+    padding: 10px 14px;
+    border: 0.5px solid rgba(0,0,0,0.15);
+    border-radius: 7px;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    background: #fff;
+    color: #1a1612;
+    transition: border-color 0.2s;
+}
+
+.ms-form-control:focus {
+    outline: none;
+    border-color: #c9a84c;
+    box-shadow: 0 0 0 3px rgba(201,168,76,0.1);
+}
+
+.ms-form-card {
+    background: #fff;
+    border-radius: 10px;
+    border: 0.5px solid rgba(0,0,0,0.07);
+    padding: 26px 28px;
+    max-width: 520px;
+}
+
+.ms-error {
+    font-size: 12px;
+    color: #c0392b;
+    margin-top: 5px;
+}
+
+.ms-alert-success {
+    background: #edf7ed;
+    border: 0.5px solid rgba(39,174,96,0.3);
+    color: #1e8449;
+    border-radius: 7px;
+    padding: 10px 16px;
+    font-size: 13px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ms-kasir-body {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 20px;
+    padding: 24px 28px;
+    min-height: calc(100vh - 58px);
+    background: #f5f2ed;
+    align-items: start;
+}
+
+.ms-produk-panel-title {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #888;
+    margin-bottom: 14px;
+}
+
+.ms-produk-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+    gap: 10px;
+}
+
+.ms-produk-card {
+    background: #fff;
+    border: 0.5px solid rgba(0,0,0,0.07);
+    border-radius: 10px;
+    padding: 14px;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.15s;
+}
+
+.ms-produk-card:hover {
+    border-color: #c9a84c;
+    transform: translateY(-1px);
+}
+
+.ms-produk-card-icon {
+    width: 36px;
+    height: 36px;
+    background: rgba(201,168,76,0.1);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #c9a84c;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.ms-produk-card-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: #1a1612;
+    margin-bottom: 3px;
+}
+
+.ms-produk-card-kat {
+    font-size: 11px;
+    color: #888;
+    margin-bottom: 8px;
+}
+
+.ms-produk-card-harga {
+    font-size: 13px;
+    color: #c9a84c;
+    font-weight: 500;
+}
+
+.ms-cart-panel {
+    background: #fff;
+    border-radius: 12px;
+    border: 0.5px solid rgba(0,0,0,0.07);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: sticky;
+    top: 74px;
+}
+
+.ms-cart-header {
+    padding: 14px 18px;
+    border-bottom: 0.5px solid rgba(0,0,0,0.06);
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #888;
+}
+
+.ms-cart-body { padding: 0 18px; }
+
+.ms-cart-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.ms-cart-table th {
+    text-align: left;
+    padding: 10px 0;
+    color: #888;
+    font-weight: 500;
+    font-size: 11px;
+    border-bottom: 0.5px solid rgba(0,0,0,0.06);
+}
+
+.ms-cart-table td {
+    padding: 10px 0;
+    border-bottom: 0.5px solid rgba(0,0,0,0.04);
+    color: #1a1612;
+    vertical-align: middle;
+}
+
+.ms-qty-wrap {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.ms-qty-btn {
+    width: 22px;
+    height: 22px;
+    border: 0.5px solid rgba(0,0,0,0.14);
+    border-radius: 5px;
+    background: #f5f2ed;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: #1a1612;
+    user-select: none;
+}
+
+.ms-qty-btn:hover { background: #ebe5db; }
+
+.ms-cart-footer {
+    padding: 14px 18px;
+    border-top: 0.5px solid rgba(0,0,0,0.06);
+}
+
+.ms-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.ms-total-label { font-size: 12px; color: #888; }
+
+.ms-total-val {
+    font-size: 14px;
+    font-weight: 500;
+    color: #1a1612;
+}
+
+.ms-total-val.gold { color: #c9a84c; font-size: 18px; }
+
+.ms-bayar-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 12px;
+}
+
+.ms-bayar-label { font-size: 12px; color: #888; white-space: nowrap; }
+
+.ms-bayar-input {
+    flex: 1;
+    padding: 8px 10px;
+    border: 0.5px solid rgba(0,0,0,0.14);
+    border-radius: 7px;
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    background: #f5f2ed;
+    color: #1a1612;
+    min-width: 0;
+}
+
+.ms-bayar-input:focus {
+    outline: none;
+    border-color: #c9a84c;
+}
+
+.ms-btn-pas {
+    padding: 8px 10px;
+    background: transparent;
+    border: 0.5px solid rgba(0,0,0,0.14);
+    border-radius: 7px;
+    font-size: 11px;
+    cursor: pointer;
+    color: #666;
+    white-space: nowrap;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.ms-btn-pas:hover { background: #ebe5db; }
+
+.ms-btn-nota {
+    width: 100%;
+    padding: 12px;
+    background: #c9a84c;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #1a1612;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    font-family: 'DM Sans', sans-serif;
+    transition: opacity 0.2s;
+}
+
+.ms-btn-nota:hover { opacity: 0.88; }
+
+.ms-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+}
+
+.ms-modal-overlay.show { display: flex; }
+
+.ms-modal {
+    background: #fff;
+    border-radius: 14px;
+    padding: 28px;
+    max-width: 360px;
+    width: 90%;
+}
+
+.ms-modal-logo { text-align: center; margin-bottom: 14px; }
+
+.ms-modal-logo-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: #1a1612;
+    letter-spacing: 2px;
+}
+
+.ms-modal-logo-sub {
+    font-size: 10px;
+    color: #aaa;
+    letter-spacing: 2px;
+    margin-top: 2px;
+}
+
+.ms-nota-divider {
+    border: none;
+    border-top: 1px dashed rgba(0,0,0,0.1);
+    margin: 12px 0;
+}
+
+.ms-nota-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 6px;
+    color: #555;
+}
+
+.ms-nota-row.bold {
+    font-weight: 500;
+    color: #1a1612;
+    font-size: 13px;
+}
+
+.ms-nota-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #555;
+    padding: 5px 0;
+    border-bottom: 0.5px solid rgba(0,0,0,0.05);
+}
