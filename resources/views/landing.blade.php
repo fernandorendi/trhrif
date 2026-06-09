@@ -150,13 +150,5 @@
             </a>
         </div>
     </div>
-
-    <div class="tb-footer">
-        <span class="tb-footer-text">MERAPI STORE</span>
-        <div class="tb-footer-dot"></div>
-        <span class="tb-footer-text">2024</span>
-        <div class="tb-footer-dot"></div>
-        <span class="tb-footer-text">POS SYSTEM</span>
-    </div>
 </div>
 @endsection
